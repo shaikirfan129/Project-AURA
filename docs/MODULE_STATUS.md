@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-23  
 **Repository:** [shaikirfan129/Project-AURA](https://github.com/shaikirfan129/Project-AURA)  
-**Overall state:** MOD-00 foundation scaffold in progress; Android application implementation has not started.
+**Overall state:** MOD-00 validation is being finalized; APP-01 Android app shell implementation is in progress.
 
 This tracker records implementation progress. A module marked complete must have passed its documented acceptance criteria. See [Development Documentation Rules](DEVELOPMENT_RULES.md).
 
@@ -19,8 +19,8 @@ This tracker records implementation progress. A module marked complete must have
 
 | ID | Module | Initial target | Status |
 |---|---|---|---|
-| MOD-00 | AURA Foundation & Project Bootstrap | Repository / Android build foundation | In progress |
-| APP-01 | Android App Shell | Android | Planned |
+| MOD-00 | AURA Foundation & Project Bootstrap | Repository / Android build foundation | In progress — final CI evidence pending |
+| APP-01 | Android App Shell | Android | In progress |
 | APP-02 | Design System | Android | Planned |
 | APP-03 | Session & Device Identity | Android | Planned |
 | APP-04 | Settings & Feature Configuration | Android | Planned |
@@ -71,9 +71,9 @@ This tracker records implementation progress. A module marked complete must have
 | SEC-04 | Secure Communication | Windows / PC phase | Planned |
 | SEC-05 | Sandboxing & Execution Policy | Windows / PC phase | Planned |
 
-## Current foundation target: MOD-00 — AURA Foundation & Project Bootstrap
+## MOD-00 — AURA Foundation & Project Bootstrap
 
-**Status:** In progress  
+**Status:** In progress — initial CI run passed; expanded Android CI validation pending  
 **Specification:** [MOD-00 module specification](modules/MOD-00-AURA-FOUNDATION.md)
 
 ### Initial implementation
@@ -86,16 +86,15 @@ This tracker records implementation progress. A module marked complete must have
 
 ### Pending validation
 
-- First GitHub Actions workflow run.
-- Gradle configuration resolution on the pinned JDK/Gradle baseline.
-- Reproducible Gradle wrapper generation and checksum verification.
+- Expanded CI run: wrapper-based Gradle help, version catalog parsing, ignore-rule checks and Android module build/test.
 - Final review against MOD00-AC-01 through MOD00-AC-07.
 
-MOD-00 is not complete until the acceptance evidence is recorded. The initial scaffold is committed, but the workflow has not yet been observed passing.
+MOD-00 is not complete until the acceptance evidence is recorded. The initial foundation workflow passed, including Gradle configuration, version-catalog parsing, wrapper generation and the official wrapper JAR checksum. The expanded workflow is pending.
 
-## First application module after foundation: APP-01 — Android App Shell
+## APP-01 — Android App Shell
 
-**Status:** Planned  
+**Status:** In progress
+**Specification:** [APP-01 module specification](modules/APP-01-ANDROID-APP-SHELL.md)  
 **Scope:** Native Android application entry point, app lifecycle, navigation host, and dependency composition.  
 **Not included:** The browser/PWA shell is a separate planned application surface and must be tracked separately; it is not silently counted as Android APP-01.
 
@@ -113,4 +112,4 @@ Do not mark APP-01 complete merely because a starter screen renders. The accepta
 
 ## Current implementation note
 
-MOD-00 repository/build foundation work has started. No Android application implementation is recorded as started. APP-01 remains the first native Android application module and will begin after MOD-00 is validated. The browser/PWA shell remains a separate application surface requiring its own module decision.
+APP-01 implementation has started. The first native Android shell scaffold is committed, and its expanded CI validation is pending. MOD-00's original workflow passed; final foundation checks are included in the expanded workflow. The browser/PWA shell remains a separate application surface and is not part of APP-01.
