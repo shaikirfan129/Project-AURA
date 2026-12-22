@@ -18,6 +18,14 @@ AURA is a modular personal AI ecosystem. Development starts with a native Androi
 
 See [Master Architecture v1.0](docs/MASTER_ARCHITECTURE_v1.0.md) for the complete module catalogue, dependency rules, technology baseline, security model, roadmap and quality gates.
 
+## Accepted initial operating decisions
+
+- **AI:** Cloud-first through a provider-neutral interface; local inference may be added later.
+- **Memory:** Hybrid, local-first on Android with optional encrypted sync/backup when implemented.
+- **Autonomy:** Mixed; explicitly enabled routine/reversible actions may run within granted scopes, while consequential or risky actions require confirmation.
+
+See [ADR-0001](docs/adr/0001-initial-operating-decisions.md) for rationale and constraints. These decisions are recorded; the full architecture freeze remains subject to the remaining technical reviews.
+
 ## Repository layout (planned)
 
 - android/ — native Android app
