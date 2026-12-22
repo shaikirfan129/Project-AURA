@@ -185,6 +185,31 @@ AURA must not directly edit another app's private database or bypass its authori
 | SEC-04 | Secure Communication | TLS for remote transport; authenticated encrypted local pairing/session | PC phase |
 | SEC-05 | Sandboxing & Execution Policy | Restrict risky tools and future PC code execution | PC phase |
 
+
+
+## 4.1 Logical components versus build modules
+
+The catalogue above names **50 logical components across eight system groups**. This is not a requirement to create 50 Gradle projects. That would add unnecessary build and maintenance overhead for a solo developer.
+
+For the first Android implementation, group those responsibilities into a smaller set of Gradle modules (approximately 12–15), for example:
+
+- app
+- core:common
+- core:contracts
+- core:runtime
+- core:intelligence
+- core:memory
+- core:agents
+- feature:voice
+- feature:phone
+- feature:integrations
+- platform:android
+- data:local
+- security
+- design-system
+
+Split a grouped module only when its size, ownership, dependency graph or testing needs justify it. Keep logical interfaces separate even when their first implementation shares a Gradle module. This preserves modularity without creating needless project overhead.
+
 ## 5. Dependency rules
 
 Allowed direction:
@@ -214,12 +239,12 @@ Forbidden direction:
 - Secrets: Android Keystore-backed encryption.
 - Background/deferred work: WorkManager where appropriate.
 - Networking: Ktor client; WebSocket support behind transport interfaces.
-- Dependency injection: Hilt (or confirm a different DI choice before project scaffolding).
+- Dependency injection: Hilt for Android dependency composition.
 - Tests: JUnit, coroutine test utilities, Android instrumented tests and UI tests.
 
 ### AI providers
 
-Use a provider-neutral interface. Support compatible remote APIs first, with provider configuration and secure secret storage. Optional local Android inference is a later, device-qualified capability, not a requirement for V1. Do not hardcode API keys or bind AURA to one vendor.
+Use a provider-neutral interface. Support compatible remote APIs first, with provider configuration and secure secret storage. Canonical cross-platform contracts use versioned JSON schemas/OpenAPI definitions; Android and the future PC runtime each implement those contracts in their native language. Optional local Android inference is a later, device-qualified capability, not a requirement for V1. Do not hardcode API keys or bind AURA to one vendor.
 
 ### Future PC
 
