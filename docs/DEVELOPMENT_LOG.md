@@ -38,3 +38,37 @@ Establish a reliable GitHub-based record for every AURA development session and 
 Confirm whether the first implementation target is the native Android App Shell (APP-01) or the browser/PWA shell. Then write its detailed module specification, define the project structure and acceptance tests, and begin implementation.
 
 ---
+
+## 2026-12-23 — MOD-00 foundation bootstrap started
+
+### Objective
+Establish the shared repository and build foundation before implementing the Android application shell.
+
+### Work recorded
+- Added MOD-00 — AURA Foundation & Project Bootstrap as a formal tracked module.
+- Created settings.gradle.kts with centralized plugin and dependency repositories.
+- Created root build.gradle.kts with version-catalog plugin aliases.
+- Added gradle/libs.versions.toml with the initial Android Gradle Plugin and Kotlin versions.
+- Added gradle.properties, .gitignore and .editorconfig.
+- Added .github/workflows/foundation.yml to validate Gradle configuration and version-catalog TOML syntax.
+- Created docs/modules/MOD-00-AURA-FOUNDATION.md with scope, boundaries, acceptance criteria and validation record.
+- Updated the master architecture and module tracker to include MOD-00.
+- Kept APP-01 separate; no Android app module or user interface was created in this step.
+- Left the root README unchanged, in accordance with the completion-only policy.
+
+### Validation actually performed
+- Inspected the repository root and existing architecture/development documentation before changes.
+- Confirmed the new files were committed through GitHub.
+- Did not run Gradle locally.
+- Did not observe a GitHub Actions run. CI and Gradle resolution remain pending.
+- No Android application build or device installation has been attempted.
+
+### Current state
+- MOD-00: In progress — initial repository/build scaffold committed; validation pending.
+- APP-01: Planned — blocked on completion of the MOD-00 foundation.
+- Root README: unchanged.
+
+### Next step
+Run the new AURA Foundation Validation GitHub Actions workflow, resolve any failures, then generate and verify the Gradle wrapper. Do not start APP-01 until the MOD-00 acceptance checks are satisfied.
+
+---
