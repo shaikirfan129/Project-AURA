@@ -85,6 +85,14 @@ AURA is intended to:
 
 The following modules are the planned boundaries. A module may contain several internal packages. Do not create every module as a separate deployable service.
 
+### 0. Repository and engineering foundation
+
+| ID | Module | Responsibility | Initial status |
+|---|---|---|---|
+| MOD-00 | AURA Foundation & Project Bootstrap | Repository-wide Gradle foundation, version catalog, shared conventions, source-control hygiene and CI baseline | In progress |
+
+MOD-00 is a prerequisite infrastructure module. It does not own the Android application shell or user-facing features. It establishes the build root and engineering conventions used by APP-01 and subsequent modules. Its detailed specification is [MOD-00 — AURA Foundation & Project Bootstrap](modules/MOD-00-AURA-FOUNDATION.md).
+
 ### A. Application and platform layer
 
 | ID | Module | Responsibility | Initial status |
@@ -189,7 +197,7 @@ AURA must not directly edit another app's private database or bypass its authori
 
 ## 4.1 Logical components versus build modules
 
-The catalogue above names **50 logical components across eight system groups**. This is not a requirement to create 50 Gradle projects. That would add unnecessary build and maintenance overhead for a solo developer.
+The capability catalogue names **50 logical components across eight system groups**, in addition to the MOD-00 repository foundation. This is not a requirement to create 50 Gradle projects. That would add unnecessary build and maintenance overhead for a solo developer.
 
 For the first Android implementation, group those responsibilities into a smaller set of Gradle modules (approximately 12–15), for example:
 
@@ -291,14 +299,19 @@ Every network-facing contract has a schema version. Unknown major versions are r
 
 ## 10. Android-first delivery roadmap
 
-### Stage 0 — Architecture freeze
+### Stage 0 — Architecture freeze and repository foundation
+- Approve module catalogue and dependency rules.
+- Freeze Android baseline technology choices.
+- Define API/event schema conventions.
+- Define security and data ownership policies.
+- Establish MOD-00 repository/build foundation and CI baseline.
 - Approve module catalogue and dependency rules.
 - Freeze Android baseline technology choices.
 - Define API/event schema conventions.
 - Define security and data ownership policies.
 - Create repository docs and ADR process.
 
-**Exit:** Architecture accepted; no app feature implementation yet.
+**Exit:** Architecture accepted; repository foundation validated; no app feature implementation yet.
 
 ### Stage 1 — Android foundation
 - Gradle multi-module skeleton.
