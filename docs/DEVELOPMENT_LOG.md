@@ -72,3 +72,42 @@ Establish the shared repository and build foundation before implementing the And
 Run the new AURA Foundation Validation GitHub Actions workflow, resolve any failures, then generate and verify the Gradle wrapper. Do not start APP-01 until the MOD-00 acceptance checks are satisfied.
 
 ---
+
+
+---
+
+## 2026-12-23 — APP-01 Android App Shell implementation started
+
+### Objective
+Begin the first native Android application module after establishing the repository foundation.
+
+### Foundation validation observed
+- GitHub Actions run [51191599872](https://github.com/shaikirfan129/Project-AURA/actions/runs/51191599872) completed successfully.
+- Gradle root configuration and version catalog validation passed.
+- Gradle 8.14.3 wrapper generation completed.
+- The generated Gradle Wrapper JAR matched the pinned official SHA-256 checksum.
+- The workflow committed the wrapper files in commit `95d70ee44c993b2bc77541608b7a86d6805b9a74`.
+- The expanded workflow now additionally checks wrapper-based Gradle help, repository ignore rules, Android SDK 36, unit tests and debug APK assembly. These expanded checks remain pending.
+
+### APP-01 work recorded
+- Created `app/` as the native Android application module and registered it in `settings.gradle.kts`.
+- Added the Android manifest, application class and launcher activity.
+- Added a Jetpack Compose host, a small Navigation Compose graph, AURA home destination and system-info destination.
+- Added an app-level `AppContainer` interface and default composition root. No heavyweight DI framework was introduced.
+- Added the initial app theme wrapper and a unit test for the default container.
+- Centralized Compose BOM, Activity Compose, Navigation Compose and JUnit versions in the Gradle version catalog.
+- Updated CI to provision Android SDK 36 and run Gradle validation, unit tests and debug APK assembly.
+- Created [APP-01 module specification](modules/APP-01-ANDROID-APP-SHELL.md) with boundaries, acceptance criteria, setup instructions and pending validation.
+
+### Current state
+- MOD-00: Initial foundation workflow passed; expanded checks pending.
+- APP-01: In progress — initial code scaffold committed; CI and device validation pending.
+- Android device/emulator installation and launch have not been performed.
+- Root README: intentionally unchanged.
+
+### Next steps
+1. Observe the expanded Android CI run and resolve any build or test failures.
+2. Confirm wrapper-based Gradle help and ignore-rule validation.
+3. Install and launch the debug app on an Android device or emulator.
+4. Exercise home-to-system-info navigation, back navigation and lifecycle/configuration behavior.
+5. Update APP-01 acceptance evidence and tracker based only on observed results.
