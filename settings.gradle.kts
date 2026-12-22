@@ -16,5 +16,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "AURA"
 
-// Application and feature modules will be included by their owning module
-// implementation work. MOD-00 intentionally establishes the build root only.
+include(":app")
