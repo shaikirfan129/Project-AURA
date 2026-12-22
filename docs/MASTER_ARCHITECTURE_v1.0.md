@@ -1,6 +1,6 @@
 # Project AURA — Master Architecture v1.0
 
-**Status:** Architecture baseline proposal  
+**Status:** Architecture baseline proposal — selected user decisions recorded; full freeze pending remaining reviews  
 **Product direction:** Android first; Windows runtime later  
 **Repository:** https://github.com/shaikirfan129/Project-AURA  
 **Scope:** Architecture and module boundaries only. No application code has been implemented yet.
@@ -42,7 +42,7 @@ AURA is intended to:
 
 - Android application shell and presentation layer.
 - AURA Core runtime and orchestration.
-- Provider interfaces for cloud/local AI.
+- Cloud-first AI provider interface; local inference remains an optional future capability.
 - Local persistence and memory.
 - Optional lightweight voice and speech input.
 - Android capability adapters.
@@ -244,7 +244,7 @@ Forbidden direction:
 
 ### AI providers
 
-Use a provider-neutral interface. Support compatible remote APIs first, with provider configuration and secure secret storage. Canonical cross-platform contracts use versioned JSON schemas/OpenAPI definitions; Android and the future PC runtime each implement those contracts in their native language. Optional local Android inference is a later, device-qualified capability, not a requirement for V1. Do not hardcode API keys or bind AURA to one vendor.
+**Approved direction: cloud-first.** Use a provider-neutral interface and support compatible remote APIs first, with provider configuration and secure secret storage. Canonical cross-platform contracts use versioned JSON schemas/OpenAPI definitions; Android and the future PC runtime each implement those contracts in their native language. Local inference is an optional future capability, not a V1 requirement. Do not hardcode API keys or bind AURA to one vendor.
 
 ### Future PC
 
@@ -252,13 +252,14 @@ Choose the PC runtime implementation when its phase begins. Python is a strong c
 
 ## 7. Data ownership and storage
 
-- Room is the source of truth for AURA's structured local data on Android.
+- Room is the source of truth for AURA's structured local data on Android. The local copy remains usable when offline.
 - DataStore stores small app preferences, not conversation history or secrets.
 - Android Keystore protects encryption keys; API secrets are encrypted at rest.
 - Large voice models/audio attachments live in managed app storage and are separately removable.
 - Every memory item has a type, source/provenance, creation/update time and retention policy.
 - Project memory is namespaced by project.
 - Connector credentials are isolated by connector and never included in prompts or logs.
+- Hybrid memory is the approved direction: local-first storage on Android, with optional synchronized backup/replication when a secure sync service is introduced. Define sync scopes, encryption, conflict handling and deletion propagation before enabling sync.
 - Export and deletion are designed from the beginning.
 
 ## 8. API and event contracts
@@ -282,7 +283,7 @@ Every network-facing contract has a schema version. Unknown major versions are r
 - Pair devices explicitly; local network presence alone never grants trust.
 - Use short-lived session credentials and revocable device identities.
 - Separate read, write, send, execute and destructive permissions.
-- Require confirmation for external messages, purchases, deletion, publishing, installing software, privilege changes and consequential PC commands.
+- **Mixed autonomy is approved:** routine, reversible actions may run automatically only when the user has explicitly enabled the relevant capability and scope. Ask for confirmation for consequential, externally visible, destructive, security-sensitive or ambiguous actions, including sending messages, purchases, deletion, publishing, software installation, privilege changes and consequential PC commands.
 - PC command execution must use an allowlisted tool broker and isolated workspace/sandbox where possible. No unrestricted shell as a default tool.
 - Keep audit records of approvals and actions; redact credentials and sensitive payloads.
 - Make connector scopes visible and revocable.
@@ -384,17 +385,19 @@ No module is considered complete until it has:
 
 Use docs/adr/ for decisions that may change. Each ADR records context, options, decision, consequences and status.
 
-Initial decisions to confirm:
+Initial decisions (selected user decisions recorded; implementation choices remain subject to technical validation):
 - ADR-001: Android native Kotlin + Jetpack Compose.
 - ADR-002: Modular monolith on Android, not microservices.
-- ADR-003: Provider-neutral AI interface.
-- ADR-004: Room + DataStore + Keystore-backed secrets.
+- ADR-003: **Cloud-first AI placement**, behind a provider-neutral interface; local inference is optional later.
+- ADR-004: **Hybrid memory** — local-first Room storage, with optional encrypted synchronization/backup when sync is implemented; DataStore for preferences and Keystore-backed secret protection.
 - ADR-005: Lightweight, optional, downloadable voice assets.
 - ADR-006: Versioned connector and tool contracts.
 - ADR-007: Explicit device pairing; Wi-Fi discovery is not authentication.
 - ADR-008: Windows runtime is a later implementation of shared contracts.
-- ADR-009: PC code execution is sandboxed and approval-gated.
+- ADR-009: **Mixed autonomy** — explicitly enabled routine/reversible actions may run within granted scopes; consequential, destructive, external or security-sensitive actions require confirmation.
 - ADR-010: Memory is provenance-aware and user-controllable.
+
+The three bolded directions above were explicitly selected by the user on 2026-12-23. This records those choices; it does not imply the complete architecture or every technology choice has been finally approved.
 
 ## 13. Out of scope for the first Android release
 
