@@ -1,6 +1,6 @@
 # MOD-00 — AURA Foundation & Project Bootstrap
 
-**Status:** In progress — initial repository/build foundation committed; CI validation pending  
+**Status:** In progress — initial foundation CI passed; expanded wrapper/ignore validation pending  
 **Owner:** AURA project  
 **Platform:** Shared repository foundation; Android build baseline  
 **Depends on:** None  
@@ -93,20 +93,21 @@ MOD-00 cannot be marked complete until all acceptance criteria have evidence. In
 
 ## 8. Validation record
 
-**At initial scaffold commit:**
+**Initial scaffold and CI validation:**
 - Repository tree and existing architecture/documentation inspected.
 - Gradle root, version catalog, project defaults, ignore rules, editor conventions and CI workflow added.
 - No Android application subproject exists yet by design.
-- No Gradle command or GitHub Actions run has been executed/observed in this work session.
-- CI validation is pending.
+- GitHub Actions run [51191599872](https://github.com/shaikirfan129/Project-AURA/actions/runs/51191599872) passed Gradle configuration and version catalog validation.
+- The same run generated the Gradle 8.14.3 wrapper and verified the wrapper JAR against the official SHA-256 checksum.
+- The generated wrapper was committed in `95d70ee44c993b2bc77541608b7a86d6805b9a74`.
+- The expanded workflow now runs wrapper-based Gradle help, ignore-rule checks, Android SDK setup, unit tests and debug APK assembly; this run is pending.
 
 ## 9. Next steps
 
-1. Observe the first GitHub Actions run and fix any Gradle or workflow errors.
-2. Confirm the intended Android Studio/JDK/SDK environment against the pinned baseline.
-3. Add a reproducible Gradle wrapper and its checksum when the wrapper artifact can be generated and verified.
-4. Review the foundation against acceptance criteria.
-5. Hand off to APP-01 only after the foundation is stable.
+1. Observe the expanded workflow and confirm wrapper-based Gradle help and ignore-rule checks.
+2. Confirm Android SDK 36 and the app build/test baseline through CI.
+3. Review the foundation against MOD00-AC-01 through MOD00-AC-07.
+4. Record final acceptance evidence and close MOD-00.
 
 ## 10. Completion rule
 
