@@ -14,7 +14,7 @@ AURA is a modular personal AI ecosystem. Development starts with a native Androi
 
 ## Current status
 
-**Architecture planning. No application implementation has started.**
+**APP-01 — Android App Shell: Complete — verified.** The native Android app builds and passes its unit-test task in GitHub Actions. The debug APK has been installed and manually checked on an Android phone, including launch, basic navigation and background/reopen behavior.
 
 See [Master Architecture v1.0](docs/MASTER_ARCHITECTURE_v1.0.md) for the complete module catalogue, dependency rules, technology baseline, security model, roadmap and quality gates.
 
@@ -26,14 +26,13 @@ See [Master Architecture v1.0](docs/MASTER_ARCHITECTURE_v1.0.md) for the complet
 
 See [ADR-0001](docs/adr/0001-initial-operating-decisions.md) for rationale and constraints. These decisions are recorded; the full architecture freeze remains subject to the remaining technical reviews.
 
-## Repository layout (planned)
+## Implemented repository structure
 
-- android/ — native Android app
-- core/ — AURA runtime, intelligence, personality and orchestration
-- modules/ — memory, voice, phone capabilities, agents and integrations
-- shared/ — contracts and common models
-- future/windows/ — later Windows runtime
-- docs/ — architecture, ADRs and development documentation
-- tests/ — cross-module test plans and fixtures
+- app/ — native Android application shell (APP-01)
+- docs/ — architecture, ADRs, module specifications, module tracker and development log
+- gradle/ — pinned Gradle wrapper and version catalog
+- .github/workflows/ — Android CI validation and debug APK artifact publishing
 
-The directory layout will be created incrementally when each stage is implemented; empty placeholder modules are intentionally avoided.
+## Next module
+
+APP-02 — Design System is planned but has not started. Other runtime, memory, voice, agent, integration and Windows capabilities remain planned.
