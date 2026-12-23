@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-23  
 **Repository:** [shaikirfan129/Project-AURA](https://github.com/shaikirfan129/Project-AURA)  
-**Overall state:** MOD-00 foundation checks passed in the observed Android CI run; APP-01 build/test validation passed, with device acceptance still pending.
+**Overall state:** APP-01 Android App Shell is complete and verified through CI and user-confirmed device testing.
 
 This tracker records implementation progress. A module marked complete must have passed its documented acceptance criteria. See [Development Documentation Rules](DEVELOPMENT_RULES.md).
 
@@ -20,7 +20,7 @@ This tracker records implementation progress. A module marked complete must have
 | ID | Module | Initial target | Status |
 |---|---|---|---|
 | MOD-00 | AURA Foundation & Project Bootstrap | Repository / Android build foundation | Implemented — CI checks passed; final acceptance review pending |
-| APP-01 | Android App Shell | Android | In progress |
+| APP-01 | Android App Shell | Android | Complete — verified |
 | APP-02 | Design System | Android | Planned |
 | APP-03 | Session & Device Identity | Android | Planned |
 | APP-04 | Settings & Feature Configuration | Android | Planned |
@@ -93,7 +93,7 @@ MOD-00 is not complete until the acceptance evidence is recorded. The initial fo
 
 ## APP-01 — Android App Shell
 
-**Status:** In progress
+**Status:** Complete — verified
 **Specification:** [APP-01 module specification](modules/APP-01-ANDROID-APP-SHELL.md)  
 **Scope:** Native Android application entry point, app lifecycle, navigation host, and dependency composition.  
 **Not included:** The browser/PWA shell is a separate planned application surface and must be tracked separately; it is not silently counted as Android APP-01.
@@ -112,4 +112,4 @@ Do not mark APP-01 complete merely because a starter screen renders. The accepta
 
 ## Current implementation note
 
-APP-01's initial native shell scaffold is committed. The observed expanded CI run passed the Android unit-test and debug-APK assembly tasks. A subsequent workflow change adds a retained APK artifact; its run and physical device acceptance are still pending. The browser/PWA shell remains a separate application surface and is not part of APP-01.
+APP-01 is complete. CI passed the Android unit-test and debug-APK assembly tasks, and the APK artifact was published. The user confirmed installation, launch, Home → System Info → Back navigation, and background/reopen behavior on their Android phone. The browser/PWA shell remains a separate application surface and is not part of APP-01.
