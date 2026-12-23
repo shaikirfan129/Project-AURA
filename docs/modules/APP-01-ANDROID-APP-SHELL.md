@@ -1,6 +1,6 @@
 # APP-01 — Android App Shell
 
-**Status:** In progress — initial native application shell scaffold committed; CI validation pending  
+**Status:** Implemented — CI build and unit-test tasks passed; physical device/emulator acceptance pending  
 **Platform:** Android  
 **Depends on:** MOD-00 — AURA Foundation & Project Bootstrap  
 **Next dependencies enabled:** APP-02, APP-03, APP-04 and CORE module integration
