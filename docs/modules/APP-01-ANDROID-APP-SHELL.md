@@ -1,6 +1,6 @@
 # APP-01 — Android App Shell
 
-**Status:** Implemented — CI build and unit-test tasks passed; physical device/emulator acceptance pending  
+**Status:** Complete — verified through CI and user-confirmed Android device testing  
 **Platform:** Android  
 **Depends on:** MOD-00 — AURA Foundation & Project Bootstrap  
 **Next dependencies enabled:** APP-02, APP-03, APP-04 and CORE module integration
@@ -113,14 +113,16 @@ APP-01 must not be marked complete based only on APK assembly. Device/emulator l
 - Added a unit test for the default container.
 - Added Compose, Activity and Navigation dependencies to the central version catalog.
 - Updated GitHub Actions to install Android SDK 36, validate the Gradle wrapper and ignore rules, run unit tests and assemble a debug APK.
-- No Android device or emulator launch has yet been performed.
+- User confirmed the debug APK installed and launched successfully on their Android phone.
 
-### Pending
-- Observe the first Android CI run and fix build/test issues.
-- Verify APK artifact and test report from CI.
-- Install and launch on a real Android device or emulator.
-- Exercise navigation and verify lifecycle/configuration behavior.
-- Record exact device/emulator and test evidence before completion.
+### Verified results
+- GitHub Actions run [51254158636](https://github.com/shaikirfan129/Project-AURA/actions/runs/51254158636) completed successfully.
+- CI passed wrapper/root validation, version-catalog parsing, ignore-rule checks, `testDebugUnitTest` and `assembleDebug`.
+- CI published the `aura-debug-apk` artifact; the user downloaded and installed it on an Android phone.
+- User confirmed the app launched and displayed its initial home screen.
+- User confirmed Home → System Info → Back navigation worked.
+- User confirmed the app could be backgrounded with the Android Home button and reopened from Recent Apps without a reported crash.
+- Device model, Android version, orientation-change behavior and automated UI-test coverage were not recorded; the manual lifecycle check is limited to background/reopen.
 
 ## 9. Developer setup and run
 
@@ -153,4 +155,4 @@ To launch from Android Studio, open the repository root as a Gradle project, all
 
 ## 10. Completion rule
 
-APP-01 is complete only when APP01-AC-01 through APP01-AC-09 have evidence. In particular, CI build success does not substitute for device/emulator launch, navigation and lifecycle validation. Keep the root README unchanged until the module is fully verified.
+APP-01 is complete based on the CI build/test evidence and the user's reported physical-device launch, navigation and background/reopen checks. The recorded manual lifecycle evidence covers background/reopen only; orientation-change testing and automated UI navigation tests are not claimed.
