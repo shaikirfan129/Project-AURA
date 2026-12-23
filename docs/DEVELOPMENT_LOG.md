@@ -111,3 +111,32 @@ Begin the first native Android application module after establishing the reposit
 3. Install and launch the debug app on an Android device or emulator.
 4. Exercise home-to-system-info navigation, back navigation and lifecycle/configuration behavior.
 5. Update APP-01 acceptance evidence and tracker based only on observed results.
+
+
+---
+
+## 2026-12-23 — APP-01 validation resumed
+
+### Objective
+Resume APP-01 from the committed Android shell scaffold and establish a reproducible way to retrieve the debug APK for device testing.
+
+### Verified existing CI evidence
+- GitHub Actions run [51192571296](https://github.com/shaikirfan129/Project-AURA/actions/runs/51192571296) completed successfully.
+- Its single Android job passed JDK 17 setup, Android SDK 36 setup, Gradle wrapper/root validation, version-catalog parsing, ignore-rule checks, and the combined `testDebugUnitTest assembleDebug` step.
+- The run's artifact list was empty; the APK was built but not retained as a downloadable workflow artifact.
+
+### Change committed
+- Updated `.github/workflows/foundation.yml` to upload `app/build/outputs/apk/debug/app-debug.apk` as the `aura-debug-apk` workflow artifact after successful tests and assembly.
+- Artifact retention is 14 days; missing APK output fails the workflow.
+- Workflow change commit: `569c7ed13ed5caf359fabacbee468ede96b0e49e`.
+
+### Remaining acceptance work
+- Confirm the workflow triggered by the artifact-upload change completes and exposes the APK artifact.
+- Install and launch the APK on a physical Android device or emulator.
+- Verify Home → System Info → Back navigation and lifecycle/configuration behavior.
+- Record device/emulator test evidence.
+
+### Current state
+- MOD-00: Expanded foundation and Android build checks passed in the observed successful run.
+- APP-01: Android shell compiles and its unit-test task passes in CI; device/emulator acceptance remains outstanding.
+- Root README: unchanged, per the completion-only rule.
