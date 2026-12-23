@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-23  
 **Repository:** [shaikirfan129/Project-AURA](https://github.com/shaikirfan129/Project-AURA)  
-**Overall state:** APP-01 Android App Shell is complete and verified through CI and user-confirmed device testing.
+**Overall state:** APP-01 is complete and verified; APP-02 Design System is in progress.
 
 This tracker records implementation progress. A module marked complete must have passed its documented acceptance criteria. See [Development Documentation Rules](DEVELOPMENT_RULES.md).
 
@@ -21,7 +21,7 @@ This tracker records implementation progress. A module marked complete must have
 |---|---|---|---|
 | MOD-00 | AURA Foundation & Project Bootstrap | Repository / Android build foundation | Implemented — CI checks passed; final acceptance review pending |
 | APP-01 | Android App Shell | Android | Complete — verified |
-| APP-02 | Design System | Android | Planned |
+| APP-02 | Design System | Android | In progress |
 | APP-03 | Session & Device Identity | Android | Planned |
 | APP-04 | Settings & Feature Configuration | Android | Planned |
 | APP-05 | Diagnostics & Updates | Later | Planned |
@@ -113,3 +113,22 @@ Do not mark APP-01 complete merely because a starter screen renders. The accepta
 ## Current implementation note
 
 APP-01 is complete. CI passed the Android unit-test and debug-APK assembly tasks, and the APK artifact was published. The user confirmed installation, launch, Home → System Info → Back navigation, and background/reopen behavior on their Android phone. The browser/PWA shell remains a separate application surface and is not part of APP-01.
+
+
+## APP-02 — Design System
+
+**Status:** In progress — initial theme tokens and reusable Compose components committed  
+**Specification:** [APP-02 module specification](modules/APP-02-DESIGN-SYSTEM.md)
+
+### Initial implementation
+- Added semantic AURA light and dark Material 3 color palettes.
+- Updated `AuraTheme` to follow Android system dark/light mode by default.
+- Added centralized typography and shape tokens.
+- Added reusable Compose button, card and text-field primitives.
+- Kept the implementation inside the existing app module to avoid premature Gradle module fragmentation.
+
+### Pending
+- Run CI and resolve compile/test issues.
+- Integrate shared components into the existing home and system-info screens.
+- Test light and dark themes on the Android phone.
+- Review contrast, text scaling and touch target behavior.
