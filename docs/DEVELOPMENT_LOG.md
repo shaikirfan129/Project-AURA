@@ -139,3 +139,30 @@ APP-01's initial native shell scaffold is committed. The observed expanded CI ru
 - APP-01 is marked **Complete — verified**.
 - The root README is updated to reflect the completed first module.
 - Next planned module is APP-02 — Design System. It has not been started.
+
+
+---
+
+## 2026-12-23 — APP-02 Design System started
+
+### Objective
+Create the first shared visual language and reusable UI primitives for the Android app.
+
+### Work committed
+- Added semantic AURA light and dark Material 3 color palettes.
+- Updated `AuraTheme` to follow the Android system theme by default.
+- Added centralized shape and typography definitions.
+- Added reusable `AuraButton`, `AuraCard` and `AuraTextField` Compose primitives.
+- Created [APP-02 module specification](modules/APP-02-DESIGN-SYSTEM.md) with scope, boundaries, acceptance criteria and validation plan.
+- Kept APP-02 implementation within the current app Gradle module to avoid premature fragmentation.
+
+### Validation status
+- Source files and specification committed.
+- CI build has not yet been observed for this APP-02 change.
+- Existing screens have not yet been migrated to the shared components.
+- Light/dark mode and accessibility checks on the user's phone remain pending.
+
+### Next steps
+1. Run CI and fix any compile/test failures.
+2. Apply the shared card and button components to the existing screens.
+3. Verify light and dark mode, text scaling and touch targets on-device.
