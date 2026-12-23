@@ -1,6 +1,6 @@
 # MOD-00 — AURA Foundation & Project Bootstrap
 
-**Status:** In progress — initial foundation CI passed; expanded wrapper/ignore validation pending  
+**Status:** Complete — verified through successful GitHub Actions validation  
 **Owner:** AURA project  
 **Platform:** Shared repository foundation; Android build baseline  
 **Depends on:** None  
@@ -96,19 +96,33 @@ MOD-00 cannot be marked complete until all acceptance criteria have evidence. In
 **Initial scaffold and CI validation:**
 - Repository tree and existing architecture/documentation inspected.
 - Gradle root, version catalog, project defaults, ignore rules, editor conventions and CI workflow added.
-- No Android application subproject exists yet by design.
+- The Android application subproject was subsequently introduced by APP-01; this does not change MOD-00 ownership.
 - GitHub Actions run [51191599872](https://github.com/shaikirfan129/Project-AURA/actions/runs/51191599872) passed Gradle configuration and version catalog validation.
 - The same run generated the Gradle 8.14.3 wrapper and verified the wrapper JAR against the official SHA-256 checksum.
 - The generated wrapper was committed in `95d70ee44c993b2bc77541608b7a86d6805b9a74`.
-- The expanded workflow now runs wrapper-based Gradle help, ignore-rule checks, Android SDK setup, unit tests and debug APK assembly; this run is pending.
+- Expanded GitHub Actions run [51254158636](https://github.com/shaikirfan129/Project-AURA/actions/runs/51254158636) completed successfully.
+- Wrapper-based Gradle version and root help validation passed on JDK 17.
+- Android SDK platform 36 installation succeeded.
+- Version catalog TOML validation passed; Android plugin/dependency resolution was exercised by the successful build.
+- Ignore-rule checks passed for local.properties, app build output, IDE state, keystore.properties and .env.
+- The workflow is configured for pushes to main, pull requests targeting main, and manual dispatch.
+- Module ownership and boundaries are documented in this specification and the master architecture.
+- Module tracker and development records have been updated to reflect observed results.
 
-## 9. Next steps
+## 9. Acceptance review
 
-1. Observe the expanded workflow and confirm wrapper-based Gradle help and ignore-rule checks.
-2. Confirm Android SDK 36 and the app build/test baseline through CI.
-3. Review the foundation against MOD00-AC-01 through MOD00-AC-07.
-4. Record final acceptance evidence and close MOD-00.
+| ID | Result | Evidence |
+|---|---|---|
+| MOD00-AC-01 | Passed | Successful wrapper-based Gradle root validation with centralized repositories |
+| MOD00-AC-02 | Passed | TOML parse and successful Android plugin/dependency resolution in CI |
+| MOD00-AC-03 | Passed | Wrapper-based Gradle help succeeded on JDK 17 / Gradle 8.14.3 |
+| MOD00-AC-04 | Passed | CI ignore checks passed for local, build, IDE and secret paths; repository review found no committed secrets in the foundation files |
+| MOD00-AC-05 | Passed | Workflow triggers cover push, pull request and manual dispatch; successful run recorded |
+| MOD00-AC-06 | Passed | This specification and master architecture define module ownership and boundaries |
+| MOD00-AC-07 | Passed | Module tracker and development log record the observed validation and status |
+
+**Validation run:** [GitHub Actions 51254158636](https://github.com/shaikirfan129/Project-AURA/actions/runs/51254158636). All jobs and steps completed successfully.
 
 ## 10. Completion rule
 
-MOD-00 is complete only after all acceptance criteria pass and the evidence is recorded in the development log. The root README remains unchanged until a module is complete and verified, in accordance with the repository development rules.
+MOD-00 is complete — verified. All seven acceptance criteria have recorded evidence. APP-01 is a separate completed application module; MOD-00 remains responsible only for repository/build infrastructure.
