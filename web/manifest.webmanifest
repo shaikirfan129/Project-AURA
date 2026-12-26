@@ -1,0 +1,14 @@
+{
+  "id": "./",
+  "name": "AURA — Personal AI Companion",
+  "short_name": "AURA",
+  "description": "AURA early web preview.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#edf3f8",
+  "theme_color": "#edf3f8",
+  "icons": [
+    {"src": "./icons/aura.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
+  ]
+}
