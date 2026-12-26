@@ -1,6 +1,6 @@
 # APP-02 — Design System
 
-**Status:** In progress — initial theme tokens and reusable Compose components committed; CI validation pending  
+**Status:** In progress — shared theme/components integrated into app-shell screens; CI passed; device review pending  
 **Platform:** Android  
 **Depends on:** MOD-00 — AURA Foundation & Project Bootstrap; APP-01 — Android App Shell
 
@@ -66,8 +66,15 @@ The code is initially hosted inside the app module to avoid premature Gradle mod
 - Added centralized Material 3 typography and shape definitions.
 - Updated `AuraTheme` to select the system light/dark scheme by default.
 - Added reusable `AuraButton`, `AuraCard` and `AuraTextField` Compose components.
-- Existing app shell screens have not yet been migrated to these primitives.
-- CI validation and device review are pending.
+- Migrated the Home and System Info screens to the shared `AuraCard` and `AuraButton` primitives.
+- GitHub Actions run [51325101926](https://github.com/shaikirfan129/Project-AURA/actions/runs/51325101926) passed all steps, including `testDebugUnitTest`, `assembleDebug` and APK artifact upload.
+- Light/dark theme and accessibility checks on the user's phone remain pending.
+
+### CI and integration validation
+- The latest APP-02 commit (`0d44a979b44e63e9379988c89b9211916bbd49f2`) passed GitHub Actions run [51325101926](https://github.com/shaikirfan129/Project-AURA/actions/runs/51325101926).
+- Gradle wrapper/root validation, version catalog parsing, ignore-rule checks, unit tests, debug APK assembly and APK upload all succeeded.
+- `HomeScreen` and `SystemInfoScreen` now use the shared card and button components.
+- Device validation for both system themes, contrast, text scaling and touch targets is still pending.
 
 ## 9. Completion rule
 APP-02 is complete only after the CI build passes, the components are integrated into the app shell, both system themes are checked on a device, and accessibility/contrast review is recorded. Do not mark it complete merely because token files compile.
