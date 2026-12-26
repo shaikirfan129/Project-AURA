@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#edf3f8">
+  <meta name="description" content="AURA — your personal AI companion.">
+  <title>AURA</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/aura.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="AURA home"><span class="brand-mark">A</span><span>AURA</span></a>
+      <button id="theme-toggle" class="icon-button" type="button" aria-label="Toggle color theme" title="Toggle theme">◐</button>
+    </header>
+    <section id="home" class="screen" aria-labelledby="home-title">
+      <div class="intro">
+        <p class="eyebrow">PERSONAL AI COMPANION</p>
+        <h1 id="home-title">Hello. I'm <span>AURA.</span></h1>
+        <p class="lead">A calm space for the things you want to build, explore, and get done.</p>
+      </div>
+      <article class="panel">
+        <div class="orb" aria-hidden="true"><span></span></div>
+        <h2>AURA is taking shape.</h2>
+        <p>This is the early web preview. The Android app is being developed alongside this browser experience.</p>
+        <button id="system-info-button" class="primary-button" type="button">System info <span aria-hidden="true">→</span></button>
+      </article>
+      <p class="version-note">AURA · Early web preview</p>
+    </section>
+    <section id="system-info" class="screen hidden" aria-labelledby="system-title">
+      <button id="back-button" class="back-button" type="button">← Back</button>
+      <article class="panel info-panel">
+        <p class="eyebrow">ABOUT THIS BUILD</p>
+        <h1 id="system-title">System info</h1>
+        <p>This preview confirms that the AURA web shell is available and can be installed as a Progressive Web App.</p>
+        <dl>
+          <div><dt>Platform</dt><dd>Web / PWA</dd></div>
+          <div><dt>Build stage</dt><dd>Early preview</dd></div>
+          <div><dt>AI services</dt><dd>Not connected yet</dd></div>
+          <div><dt>Memory and voice</dt><dd>Not available yet</dd></div>
+        </dl>
+      </article>
+    </section>
+  </main>
+  <script src="./app.js" defer></script>
+</body>
+</html>
